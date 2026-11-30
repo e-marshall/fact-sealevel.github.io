@@ -108,7 +108,7 @@ An extra top-level folder forces users to run a `mv` after extracting. You can s
 ### 4. Ship only module-specific data
 
 - **Don't put new files in `shared_input_data/`.** Everything your module needs that isn't already shared goes in your module's archive. Your module *can* use existing shared inputs: the fingerprint directory (`FPRINT`) and the user's location file are mounted at `/mnt/shared_in`. Leave them out of your archive.
-- **Don't include files produced by other modules at run time**, such as the climate file from the climate step. These come from the output volume (`external_volume: true` / `climate_step_output`), not from input data. `feb check-data` skips them.
+- **Don't include files produced by other modules at run time**, such as a `gsat.nc` file from the climate step. These come from the output volume (`external_volume: true` / `climate_step_output`), not from input data. `feb check-data` skips them.
 
 ### 5. Use gzipped tarballs with descriptive names
 
@@ -223,7 +223,7 @@ tar -xzf data/module_specific_input_data/my-module/my_module_project_data.tgz -C
 - Repeat the `curl` and `tar` lines for each extra archive. If your module uses a shared `input_dir_name`, use that name in the paths.
 - Keep each command on one line, and use paths relative to the workspace root (`data/module_specific_input_data/...`) so they match the rest of the page.
 
-**c. Include evidence in your `facts-module-registry` pull request.** In your registry PR, include the Zenodo record link and DOI, the license, a `tar -tzf` listing of each archive, and `feb check-data` output from a fresh extraction (step 4).
+**c. Include relevant material in your `facts-module-registry` pull request.** In your registry PR, include the Zenodo record link and DOI, the license, a `tar -tzf` listing of each archive, and `feb check-data` output from a fresh extraction (step 4).
 
 <!-- TODO: link to the facts-module-registry module-data PR template once it exists. -->
 
@@ -240,4 +240,4 @@ tar -xzf data/module_specific_input_data/my-module/my_module_project_data.tgz -C
 - [ ] The URL(s) are listed in the module YAML header comment in `facts-module-registry`
 - [ ] Download commands are added to `docs/getting_started/downloading_input_data.md` on the docs site
 
-Questions? Reach out to the FACTS2 maintainers. We're happy to help bring your module's data into the ecosystem.
+Questions? We are happy to help with this process! Please don't hesitate to raise an issue oh GitHub or ask a question in the FACTS Slack workspace! 
