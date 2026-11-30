@@ -14,10 +14,15 @@ We suggest using the [module template](https://github.com/fact-sealevel/module-t
 ### Step 3: Develop your module
 For a step-by-step guide on building your module, see the module development [tutorial](build_facts_module_tutorial.md).     
 
-### Step 4: Add your module to the FACTS module registry
+### Step 4: Package and publish your module's input data (if needed)
+If your module reads input data, package it so that users can download it into `module_specific_input_data/<your-module>/` and run your module with no extra steps. Then publish it on [Zenodo](https://zenodo.org). See [Packaging module input data](packaging_module_input_data.md) for the rules and a step-by-step guide.
+
+This step gives you the Zenodo URL(s) you'll list in your module's registry entry in step 5. Skip it if your module only uses shared input data or the outputs of other modules.
+
+### Step 5: Add your module to the FACTS module registry
 See the [tutorial](submit_module_to_fmr_tutorial.md) on submitting a module to the module registry.  
 
-If your module needs input data, see [Packaging module input data](packaging_module_input_data.md) before opening your registry PR.
+If your module has input data, also open a PR to this docs site that adds its download commands to the [module input data](../getting_started/downloading_input_data.md) page (see [step 7 of the packaging guide](packaging_module_input_data.md#step-7-add-the-download-instructions)).
 
 ## Other information
 
@@ -31,6 +36,8 @@ If you have a module written in another language that you would like to submit t
 It is very likely that you will need to make updates to your module after it has been submitted to the FACTS framework. FACTS's modular and flexible design means that no other modules or packages need to be updated to accomodate changes in a particular module, **only that module's registry entry**. 
 
 !!! Important
-    If you make an update to a module that changes an input file or argument, it is **very important** that you make the corresponding update in the modules FACTS-module-registry entry! 
+    If you make an update to a module that changes an input file or argument, it is **very important** that you make the corresponding update in the module's FACTS-module-registry entry!
+
+    If the change affects the module's input data, publish a new version of its Zenodo record. Then update the URLs in both the module YAML and the [module input data](../getting_started/downloading_input_data.md) page.
 
 FACTS/FEB will not start using a new version of a module until the container specified in its module YAML file is updated. Therefore, once changes are made in a module, it is highly recommended that you issue a new release of the module. Then, go through the steps in the FMR [tutorial](../module_contributor_docs/submit_module_to_fmr_tutorial.md) to clone the repo, make updates and open a PR with the changes. Check back soon for more detailed instructions on this step, or don't hesitate to reach out to a member of the FACTS development team.
