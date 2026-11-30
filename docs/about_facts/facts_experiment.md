@@ -21,7 +21,7 @@ Two types of sea-level projections can be produced by a FACTS module: global mea
 #### Global mean sea-level projections
   Some physical models produce estimates of the contribution of a physical process to global mean sea-level. GMSL projections have `(sample, year)` dimensions.  
 
-##### Relative sea-level
+#### Relative sea-level
   Other models generate projected relative sea-level change for a given location. These modules can include gravitational, rotational and deformational (GRD) effects, as well as vertical land motion processes such as glacial isostatic adjustment and subsidence. RSL projections have `(year, sample, location)` dimensions. 
 
 #### 3. Totaling step
@@ -43,3 +43,4 @@ FACTS2 experiments are defined using YAML configuration files. These can be hand
 
 ## Running FACTS experiments
 
+Once you have an `experiment-config.yaml` file describing a FACTS experiment, you need to generate a file to execute the experiment. There are currently two options for execution backends: Docker and Apptainer. The commands `feb generate-compose` and `feb generate-apptainer` generate `experiment-compose.yaml` and `experiment-apptainer.sh` files, respectively, which are used to run your experiment. 

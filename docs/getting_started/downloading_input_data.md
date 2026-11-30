@@ -32,9 +32,13 @@ echo "New_York	12	40.70	-74.01" > data/shared_input_data/location.lst
 
 ## Module-specific input data
 
+This is the maintained list of download commands for FACTS modules. Each section is named after the module's `module_name` in the [facts-module-registry](https://github.com/fact-sealevel/facts-module-registry). Modules that share a data directory (such as the `ipccar5` modules) download into the same directory.
+
 !!! Note
-    The examples shared below are a temporary solution. In the near future, we plan to update the instructions and guidelines around downloading module input data. If you are trying to download input data for a module that you don't see listed here, please check the [FACTS-module-registry](https://github.com/fact-sealevel/facts-module-registry); you should find module-specific instructions in each entry as well. 
-    
+    Each module's Zenodo URLs are also recorded in the `# Input data archive:` comment at the top of its YAML in the [facts-module-registry](https://github.com/fact-sealevel/facts-module-registry). If a URL here doesn't match the registry, the registry is correct. Please [open an issue](https://github.com/fact-sealevel/fact-sealevel.github.io/issues) so we can fix this page.
+
+Adding a new module? See [Packaging module input data](../module_contributor_docs/packaging_module_input_data.md) for how to package and publish its data and add it to this list.
+
 ### fair-temperature
 
 Download size: 31 MB (two downloads: 6.8 MB + 24.2 MB)

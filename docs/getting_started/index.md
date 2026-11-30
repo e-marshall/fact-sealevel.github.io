@@ -19,7 +19,7 @@ This page walks you through everything you need to go from a fresh machine to a 
 4. [Download input data](#4-download-input-data)
 5. [Check your input data](#5-check-your-input-data) with `feb check-data`
 6. [Configure an experiment](#6-configure-an-experiment) with `feb setup-experiment`
-7. [Generate and run the experiment](#7-generate-and-run-the-experiment) with `feb generate-compose`
+7. [Generate and run the experiment](#7-generate-and-run-the-experiment) with `feb generate-compose` / `feb generate-apptainer`
 
 ---
 

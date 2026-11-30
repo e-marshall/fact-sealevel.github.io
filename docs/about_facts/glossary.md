@@ -1,3 +1,6 @@
+---
+icon: lucide/book-a
+---
 # FACTS Glossary
 
 This page contains a guide to terms and how they are used in the FACTS2 ecosystem.
