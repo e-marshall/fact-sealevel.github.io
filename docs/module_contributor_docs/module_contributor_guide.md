@@ -17,6 +17,8 @@ For a step-by-step guide on building your module, see the module development [tu
 ### Step 4: Add your module to the FACTS module registry
 See the [tutorial](submit_module_to_fmr_tutorial.md) on submitting a module to the module registry.  
 
+If your module needs input data, see [Packaging module input data](packaging_module_input_data.md) before opening your registry PR.
+
 ## Other information
 
 ### Modules written in other languages
