@@ -26,6 +26,7 @@ nav = [
           {"Tutorial: Submitting a module to the FACTS Module Registry" = "module_contributor_docs/submit_module_to_fmr_tutorial.md"},
           {"Packaging module input data" = "module_contributor_docs/packaging_module_input_data.md"},
           {"Module Template Overview" = "module_contributor_docs/module_template_overview.md"},
+          {"Migrating your module to the FACT-sealevel organization" = "module_contributor_docs/migrating_module_to_org.md"},
   ]
   },
   { "About FACTS"= [

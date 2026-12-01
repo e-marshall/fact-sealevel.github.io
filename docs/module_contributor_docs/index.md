@@ -34,7 +34,7 @@ Your input data doesn't need to be published yet. That happens in step 6.
 Your module's registry entry points to a versioned container image, so the module needs a tagged release. Instructions for this step are in progress. Until then, reach out to the FACTS development team if you need help.
 
 ### Step 5: Draft your module's registry entry
-Write a module YAML and open a **draft** pull request in the FACTS module registry. The [registry tutorial](submit_module_to_fmr_tutorial.md) shows how. If your module reads input data, use placeholders for the `# Input data archive:` URLs for now.
+Write a module YAML and open a draft pull request in the FACTS module registry. The [registry tutorial](submit_module_to_fmr_tutorial.md) shows how. If your module reads input data, use placeholders for the `# Input data archive:` URLs for now.
 
 ### Step 6: Package and publish your module's input data (if needed)
 If your module reads input data, package it so that users can download it into `module_specific_input_data/<your-module>/` and run your module with no extra steps. [Packaging module input data](packaging_module_input_data.md) uses your draft YAML to check the layout, then walks you through publishing on [Zenodo](https://zenodo.org), adding the URL(s) to your YAML, marking your registry PR ready for review, and opening a PR to this docs site with your download commands (see [step 7 of the packaging guide](packaging_module_input_data.md#step-7-add-the-download-instructions)).
