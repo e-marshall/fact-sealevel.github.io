@@ -271,7 +271,7 @@ If your module uses another module's output, such as `gsat.nc` from a climate st
    ```
    https://zenodo.org/records/<record-id>/files/<archive-name>.tgz
    ```
-   Zenodo also shows other forms, such as `https://zenodo.org/api/records/<record-id>/files/<archive-name>.tgz/content`. Use the form above in your YAML and download commands so every module looks the same.
+   
 3. Check that the URL works without logging in. `-f` makes `curl` stop with an error if the URL is wrong, instead of saving an error page that `tar` then fails on:
    ```bash
    curl -fL https://zenodo.org/records/<record-id>/files/<archive-name>.tgz -o /tmp/check.tgz && tar -tzf /tmp/check.tgz | head
@@ -288,7 +288,7 @@ Each new **version** of a Zenodo record gets its own record ID. If you update yo
 # https://zenodo.org/records/<record-id>/files/my_module_project_data.tgz
 ```
 
-We prefer the URL on its own line, as above. Putting it on the same line (`# Input data archive: https://...`) is also accepted. For several archives, list one URL per line.
+For several archives, list one URL per line.
 
 **b. This docs site ([fact-sealevel.github.io](https://github.com/fact-sealevel/fact-sealevel.github.io)).** Open a pull request that adds a section for your module to [`docs/getting_started/downloading_input_data.md`](../getting_started/downloading_input_data.md), under **Module-specific input data**. This is the only place users copy download commands from. Use this template:
 
