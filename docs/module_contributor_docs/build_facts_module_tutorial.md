@@ -17,6 +17,7 @@ Our example module will take input data, including a dataset of temperature proj
 ![Module template screenshot](../assets/images/module_template_screenshot.png){width="500", align=center}
 - Go through repository creation steps, adding a name, description, etc. 
 ![Create module screenshot](../assets/images/create_gopher_bucket_module_screenshot.png)
+- Set the repository's visibility to **Public**. FACTS modules must be in a public repository ([requirement 1](module_requirements.md#1-a-public-github-repository)). You can create it under your own GitHub account or in the fact-sealevel organization.
 
 We've just created a repository based on the provided template. It comes with several files pre-populated. Most won't need to be edit to match the name of our module but some will. 
 
@@ -36,9 +37,9 @@ In the `pyproject.toml` file you'll see references to the project name `"module-
 ## 4. Update module name elsewhere in project
 There are a few other locations where the original module name is hardcoded:
 
-1. Rename the folder: `src/module_template/` becomes `src/module_buckets`  
-3. In `src/module_buckets/__init__.py`: Replace "module-template" with "module-buckets" (or just delete this print statement) 
-4. In the `Dockerfile`, replace instances of `"module-template"` with `"gopher-buckets"` (Lines 5 and 19). 
+1. Rename the folder: `src/module_template/` becomes `src/gopher_buckets/`
+2. In `src/gopher_buckets/__init__.py`: Replace "module-template" with "gopher-buckets" (or just delete this print statement)
+3. In the `Dockerfile`, replace instances of `"module-template"` with `"gopher-buckets"` (Lines 5 and 19). 
 
 
 ## 5. Add module dependencies
@@ -61,6 +62,14 @@ We now have a module representing our physical model but no entrypoint. For this
     In this example, we demonstrate using the Click CLI tool. If you prefer to use [argparse](https://docs.python.org/3/library/argparse.html), or another tool, feel free to do that as well.
 
 For every parameter, input and output file in the module, we need to add a Click CLI command option. Once your module scripts are in the `src/module_name/`, build out `cli.py` to have options for all necessary parameters. Pass all options to a `main()` function. Inside the main function, you can call your module functions (See example [here]()).
+
+Check that every parameter, input file and output file appears as an option:
+
+```bash
+uv run gopher-buckets --help
+```
+
+Keep this output handy. You'll use it to write your module's registry entry.
 
 ## 8. Make a Docker Container
 We will now create a `Dockerfile` object for our module. First, double-check that there is a `Dockerfile` in your repository. You will need to update a few lines with the name of your module. Then, ensure Docker is running on your machine. Finally, from the root directory, run `docker build -t gopher-buckets .`
@@ -101,23 +110,53 @@ If it runs successfully, output data will be written in `./data/output`.
 Make sure justfile is present, run `just validate`. It may bring up some errors that you need to fix.
 Check back soon for instructions on how to bypass and/or modify the checks in this file. 
 
-## 11. Enable GitHub Actions
+## 11. Update the README and CHANGELOG
+The template's `README.md` describes the template itself. Replace it with a description of your module. See the [gopher-buckets README](https://github.com/fact-sealevel/gopher-buckets) for an example. Include:
 
-The module template comes with two GitHub Actions already configured but not enabled. The first, `pythonpackage.yaml`, runs linting and formatting. The second, `container.yaml`, is most important. This uploads the module's Docker container image to the fact-sealevel [GitHub Packages](https://github.com/orgs/fact-sealevel/packages). Doing so assigns each image a URI that can be referenced to remotely pull a module's container image (so that you do not need to locally download the source code of the FACTS module you want to run).
+- what the module projects, and the model or method behind it
+- an example `docker run` command (like the one in step 9)
+- how to build the container locally
 
-The files are currently in a directory called `./github/inactive_workflows`. Rename this to `./github/workflows`. When you push the renamed directory and the config files to your GitHub repository, the GitHub Actions will automatically run. 
+In `CHANGELOG.md`, list your changes under `## [Unreleased]`. When you issue a release, that heading becomes the version number.
 
-## 12. Push to GitHub
+## 12. Enable GitHub Actions
+
+The module template comes with two GitHub Actions already configured but not enabled. The first, `pythonpackage.yaml`, runs linting and formatting. The second, `container.yaml`, is most important. It builds the module's Docker container image and publishes it to [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) under the account or organization that owns the repository, as `ghcr.io/<owner>/<repository-name>`. For example, the tutorial repository's image is `ghcr.io/fact-sealevel/gopher-buckets`; if you created the repository under your own account, yours is `ghcr.io/<your-username>/gopher-buckets`. This image path is what users and FEB pull to run the module, so they don't need to download its source code.
+
+The files are currently in a directory called `.github/inactive-workflows`. Rename this to `.github/workflows`, then push the change to GitHub (step 13). The `container` workflow runs only when changes reach the `main` branch (or when you push a version tag), so your module's image is built once your changes are merged into `main`.
+
+!!! tip
+    If the `container` workflow fails with a permissions error when pushing the image, go to your repository's **Settings → Actions → General → Workflow permissions**, select **Read and write permissions**, and re-run the workflow.
+
+### Make the container image public
+The first time the workflow publishes your image, GitHub creates the package as **private**, even if your repository is public. Users and FEB can't pull a private image, so check its visibility once the workflow has run:
+
+1. On GitHub, open your profile (or organization) page and go to the **Packages** tab, then select your module's package.
+2. Select **Package settings**. Under **Danger Zone**, select **Change visibility** and choose **Public**.
+3. Confirm that anyone can pull the image by logging out of the GitHub Container Registry and pulling it. The `edge` tag is built from your `main` branch. Log back in afterwards if you use `ghcr.io` for other images.
+   ```bash
+   docker logout ghcr.io
+   docker pull ghcr.io/<owner>/gopher-buckets:edge
+   ```
+
+## 13. Push to GitHub
 Congrats! We've just created a working FACTS 2 module! 
-You'll now want to push your work to GitHub. First, `git add` all relevant files. Then, run `git commit -m 'add a commit msg here'` and finally, `git push origin branch-name`.
+You'll now want to push your work to GitHub. Work on a feature branch rather than committing directly to `main`:
 
-## 13. Archive input data
-Input data must be publicly archived with appropriate documentation and references. We recommend creating a Zenodo archive for your module's input data. See Zenodo instructions [here](https://help.zenodo.org/docs/deposit/create-new-upload/).
+```bash
+git switch -c my-feature-branch   # skip if you're already on a feature branch
+git add <files>
+git commit -m "Describe your changes"
+git push origin my-feature-branch
+```
 
-## 14. Issue a release of your project
-*in progress, check back soon*
+Then open a pull request into `main` on GitHub. Once the pull request is merged into `main`, the `container` workflow builds your module's container image and publishes it with the `edge` tag. After it has run, [make the image public](#make-the-container-image-public).
 
-Versioned releases are important because they create a reference to a snapshot of the mdoule at a point in time. This is critical for referencing the software in publications and ensuring reproducibility. In the near future, this section will have more information about version naming conventions, suggestions on how to organize a changelog and making the actual release. Check back soon! 
+## 14. Input data comes later
+If your module reads its own input data, you don't need to archive it yet. You'll package and publish it after drafting your module's registry entry, in [step 6 of the contributor steps](index.md#step-6-package-and-publish-your-modules-input-data-if-needed).
+
+## 15. Check that your module is ready to release
+Before you issue a release, go through the [ready-to-release checklist](index.md#step-3-build-your-module) at the end of step 3 of the contributor steps. Then continue with [step 4: Issue a release](index.md#step-4-issue-a-release).
 
 ## Recap
 In this tutorial, we created a working command line application that generates projections of global mean sea level change due to a made-up physical process, gophers dumping water into the ocean. Our module has its own GitHub repository and a Dockerfile that builds the image associated with the module's software dependencies. We enabled GitHub Actions that builds the image and uploads it to the container registry. 
