@@ -8,7 +8,7 @@ An entry in the module registry is a directory containing a single YAML file. Th
 Before writing a module YAML, we need the following pieces in place: 
 - A container image of the working module CLI application. (ie. the end point of the previous [tutorial](build_facts_module_tutorial.md))
 - The output of the module's `--help` command. Every flag in the CLI command will have its own entry as an argument in the module YAML.
-- The names of the input files used in the module. These must be set, and must match the filenames in the module's publicly archived input data. If your module's input data isn't packaged and published yet, see [Packaging module input data](packaging_module_input_data.md) first.
+- The names of the input files used in the module. These must match the paths in the module's input data archive. If your input data isn't packaged yet, that's fine: write the YAML with the file paths your module expects, open your PR as a **draft**, and then follow [Packaging module input data](packaging_module_input_data.md) to package the data to match.
 
 ## 1. Clone facts-module-registry repo
 We want to make an addition to the [FACTS-module-registry](https://github.com/fact-sealevel/facts-module-registry). To do that we'll clone the repo, add our work on a feature branch and then open a PR in FACTS-module-registry.
@@ -66,5 +66,7 @@ The final section of the module YAML lists any named bind mounts that are refere
 
 ## Open a Pull Request in FACTS-module-registry
 Once you have completed the module YAML file, open a PR in the FACTS-module-registry repo. A maintainer will review it. In the future, we hope to implement a tool to automatically check/validate new module yaml entries.
+
+If your module has input data that isn't published yet, open the PR as a draft and mark it ready for review after [Packaging module input data, step 7](packaging_module_input_data.md#step-7-add-the-download-instructions).
 
 If your module has input data, include the details listed in [Packaging module input data, step 7](packaging_module_input_data.md#step-7-add-the-download-instructions) in your PR description: the Zenodo record link and DOI, the license, a `tar -tzf` listing of each archive, and `feb check-data` output. You'll also open a separate PR to this docs site that adds your module's download commands to the [module input data](../getting_started/downloading_input_data.md) page.  
