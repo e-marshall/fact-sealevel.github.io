@@ -224,9 +224,11 @@ COPYFILE_DISABLE=1 tar --exclude='.DS_Store' -czf ../../../my_module_project_dat
 cd -
 ```
 
+`../../../` is three levels up from your module's data directory, so the archive is written to your workspace root, next to `test-data/` rather than inside it. That keeps the archive out of the data you're packaging. `cd -` takes you back to the workspace root.
+
 If you split the data into several archives, list the specific files and directories for each one instead of `*`.
 
-Look at the contents. There should be no leading `./`-wrapped folder and no junk files:
+Look at the contents. Each path should start with one of your own files or directories, not with a wrapping folder such as `data/` (rule 3), and there should be no junk files (rule 6). A `./` at the start of each path is harmless.
 
 ```bash
 tar -tzf my_module_project_data.tgz | head
@@ -244,7 +246,19 @@ feb check-data --data-dir roundtrip
 
 ### Step 5 (recommended): Run your module end to end
 
-Using the extracted `roundtrip/` data, set up and run a small experiment that includes your module. Pass `--module-specific-input-data` and `--shared-input-data` to `feb setup-experiment` (see [Getting started, step 6](../getting_started/index.md#6-configure-an-experiment)). This catches path problems that `feb check-data` can't, such as option-dependent filenames.
+Using the extracted `roundtrip/` data, set up and run a small experiment that includes your module (see [Getting started, step 6](../getting_started/index.md#6-configure-an-experiment)). This catches path problems that `feb check-data` can't, such as option-dependent filenames. `feb setup-experiment` needs **absolute** paths to the data directories, so from your workspace root pass:
+
+```bash
+--module-specific-input-data "$(pwd)/roundtrip/module_specific_input_data" \
+--shared-input-data "$(pwd)/roundtrip/shared_input_data"
+```
+
+If your module uses another module's output, such as `gsat.nc` from a climate step, the experiment has to include that module as well, and `roundtrip/` needs that module's input data too. A page of example FACTS data for module development (climate, sea-level and totaled outputs) is planned. This step will link to it once it exists.
+
+<!-- TODO: shared_input_data/ is empty in roundtrip/. Decide what (if anything) contributors need there for a run once the fingerprint data moves into its own module, then update this step. -->
+<!-- TODO: link to the FACTS Example Data page once it exists. -->
+
+
 
 ### Step 6: Publish to Zenodo
 
@@ -253,13 +267,14 @@ Using the extracted `roundtrip/` data, set up and run a small experiment that in
     !!! tip "No Zenodo account?"
         We're happy to upload the record for you in the fact-sealevel Zenodo community. Reach out on GitHub or in the FACTS Slack workspace.
 
-2. Copy the download URL of each file. It looks like this:
+2. Copy the download URL of each file. Use this form:
    ```
    https://zenodo.org/records/<record-id>/files/<archive-name>.tgz
    ```
-3. Check that the URL works without logging in:
+   Zenodo also shows other forms, such as `https://zenodo.org/api/records/<record-id>/files/<archive-name>.tgz/content`. Use the form above in your YAML and download commands so every module looks the same.
+3. Check that the URL works without logging in. `-f` makes `curl` stop with an error if the URL is wrong, instead of saving an error page that `tar` then fails on:
    ```bash
-   curl -L https://zenodo.org/records/<record-id>/files/<archive-name>.tgz -o /tmp/check.tgz && tar -tzf /tmp/check.tgz | head
+   curl -fL https://zenodo.org/records/<record-id>/files/<archive-name>.tgz -o /tmp/check.tgz && tar -tzf /tmp/check.tgz | head
    ```
 
 Each new **version** of a Zenodo record gets its own record ID. If you update your data later, publish a new version and update the URLs in your module YAML and on the docs site (step 7) at the same time.
@@ -272,6 +287,8 @@ Each new **version** of a Zenodo record gets its own record ID. If you update yo
 # Input data archive:
 # https://zenodo.org/records/<record-id>/files/my_module_project_data.tgz
 ```
+
+We prefer the URL on its own line, as above. Putting it on the same line (`# Input data archive: https://...`) is also accepted. For several archives, list one URL per line.
 
 **b. This docs site ([fact-sealevel.github.io](https://github.com/fact-sealevel/fact-sealevel.github.io)).** Open a pull request that adds a section for your module to [`docs/getting_started/downloading_input_data.md`](../getting_started/downloading_input_data.md), under **Module-specific input data**. This is the only place users copy download commands from. Use this template:
 
@@ -287,18 +304,20 @@ tar -xzf data/module_specific_input_data/my-module/my_module_project_data.tgz -C
 ```
 ````
 
-- Make the heading your module's `module_name` exactly. Module READMEs link to this heading.
+- Make the heading your module's `module_name` exactly, and link to this heading from your module's README.
 - The download size is the compressed size of your archive(s). If there is more than one, give the total and each part, for example `31 MB (two downloads: 6.8 MB + 24.2 MB)`.
 - Repeat the `curl` and `tar` lines for each extra archive. If your module uses a shared `input_dir_name`, use that name in the paths.
 - If your archive has a top-level folder, add the `mv` line from [rule 3](#3-dont-wrap-the-contents-in-an-extra-top-level-folder) after its `tar` line.
 - Keep each command on one line, and use paths relative to the workspace root (`data/module_specific_input_data/...`) so they match the rest of the page.
+- In the description of this PR, link to your registry PR (c). Your registry PR is merged first, so users never see download commands for a module that isn't in the registry yet.
 
-**c. Include relevant material in your `facts-module-registry` pull request.** In your registry PR (the draft from [Before you start](#draft-your-module-yaml)), add the Zenodo URL(s) to the YAML header and mark the PR ready for review. In the PR description, include the Zenodo record link and DOI, the license, a `tar -tzf` listing of each archive, and `feb check-data` output from a fresh extraction (step 4).
+**c. Include relevant material in your `facts-module-registry` pull request.** In your registry PR (the draft from [Before you start](#draft-your-module-yaml)), add the Zenodo URL(s) to the YAML header and mark the PR ready for review. In the PR description, include the Zenodo record link and DOI, the license, a `tar -tzf` listing of each archive, and `feb check-data` output from a fresh extraction (step 4). A pull request template for registry submissions is in progress.
 
 ---
 
 ## Checklist for your pull request
 
+- [ ] The data uses stable, portable file formats (no `pickle`, `joblib`, `.rds`, or `.RData` files)
 - [ ] The data directory name matches `module_name`, or a shared `input_dir_name` that is a prefix of each module name
 - [ ] Every module-specific `file` / `dir` input in the YAML exists at `<module dir>/<filename or default_value>` after extraction
 - [ ] The archive has no extra top-level folder (or, for an already-published archive, the download commands include the `mv` line from rule 3) and no `.DS_Store`, `._*`, or `__MACOSX` files
