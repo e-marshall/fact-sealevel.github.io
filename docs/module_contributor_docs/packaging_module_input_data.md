@@ -262,7 +262,7 @@ If your module uses another module's output, such as `gsat.nc` from a climate st
 
 ### Step 6: Publish to Zenodo
 
-1. Create a new upload on [Zenodo](https://zenodo.org), upload your `.tgz` file(s), add a title, description, authors, and license, then **publish**. In the description, include or link to instructions for generating the data (required; see [Module requirements](module_requirements.md#4-input-data-must-be-archived-and-publicly-available-such-as-a-zenodo-record)).
+1. Create a new upload on [Zenodo](https://zenodo.org), upload your `.tgz` file(s), add a title, description, authors, and license, then **publish**. In the description, include or link to instructions for generating the data (required; see [Module requirements](module_requirements.md#4-publicly-archived-input-data)).
 
     !!! tip "No Zenodo account?"
         We're happy to upload the record for you in the fact-sealevel Zenodo community. Reach out on GitHub or in the FACTS Slack workspace.

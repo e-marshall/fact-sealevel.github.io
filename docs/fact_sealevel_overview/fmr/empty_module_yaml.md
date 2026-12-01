@@ -14,7 +14,7 @@ For greater detail on each section of the yaml, see [about module YAML files](ab
 # https://zenodo.org/records/0000000/files/my_module_data.tgz
  
 module_name: "my-module"
-container_image: "ghcr.io/fact-sealevel/my-module:0.1.0"
+container_image: "ghcr.io/<owner>/my-module:0.1.0" #<owner> is the GitHub account or organization that owns the module repository
 command: "main"  #name of function called in CLI.py to run module
 uses_climate_file: true #True if module can accept projections generated in the climate step of a FACTS experiment
 climate_file_required: true #True if module *requires* climate projections from climate step of FACTS experiment

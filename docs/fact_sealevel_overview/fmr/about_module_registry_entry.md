@@ -8,7 +8,7 @@ Here, you will find a description of the different sections of a module YAML fil
 # https://zenodo.org/records/<record-id>/files/<archive>.tgz
 
 module_name: "my-module"
-container_image: "ghcr.io/fact-sealevel/my-module:0.1.0"
+container_image: "ghcr.io/<owner>/my-module:0.1.0"
 command: "main"
 uses_climate_file: false
 climate_file_required: false

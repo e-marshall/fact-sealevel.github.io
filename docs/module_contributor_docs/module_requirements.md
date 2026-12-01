@@ -1,28 +1,35 @@
-# Requirements of a FACTS2 module
+# Module requirements
 
-This document describes the set of requirements of a module in the FACTS2 ecosystem. Adding a module to the FACTS2 ecosystem means that it can be used by [facts-experiment-builder](https://github.com/fact-sealevel/facts-experiment-builder), making it easier for others to configure experiments that include your module. The purpose of this document is to help guide new module contributors through the module development process. Other helpful resources include the example module [tutorial](build_facts_module_tutorial.md) and module registry submission [tutorial](submit_module_to_fmr_tutorial.md). If you haven't already, review the [module templtae](https://github.com/fact-sealevel/module-template) provided in the fact-sealevel GitHub organization. The template comes pre-populated with some of the files required for all modules.
+A module must meet these requirements before it can be added to FACTS. Each one links to the step or tutorial that covers it; for the overall order, see the [contributor steps](index.md#steps). If you're unsure about any of these, reach out to the FACTS development team. We're happy to help.
 
-----------
+## 1. A public GitHub repository
+The repository can be in the fact-sealevel GitHub organization or under your own GitHub account. Either way, it must be public and have GitHub Actions enabled, so that the module template's workflow can build and publish its container image (see [requirement 3](#3-a-docker-container-image)).
 
-## 1. Modules must have an associated GitHub repository
-- Ideally, the repo is located in the fact-sealevel GitHub org, but if you prefer, it can be located elsewhere.
-    - If elsewhere, the repository must be public and it must have permissions for GitHub Packages, which you can read more about here. If you’re unsure about any of this, please reach out to us! We are happy to help figure this part out.
+Covered in [step 2](index.md#step-2-create-a-repository-for-your-module).
 
-## 2. The module must be a command line application 
-- The modules currently in the FACTS2 ecosystem use Click, which we recommend. However, it is also feasible to use built-in argparse methods if that is your preference (bit about the differences here).
-- If you already have a way of creating and organizing an application that works for you, that is great and you should use what is easiest for you. If you haven’t developed a CLI application or would like some guidance, we will share an example/template that we hope will help guide you through the steps of setting up the module (so you can focus on the science!) (this is in progress)
+## 2. A command-line interface
+The module runs as a command-line application, with an option for every parameter, input file and output file. Existing modules use [Click](https://click.palletsprojects.com/en/stable/), which we recommend, but [argparse](https://docs.python.org/3/library/argparse.html) or another tool is fine.
 
-## 3. Module must have a Docker container image
-- Module contains a Dockerfile with instructions to build a Docker container image of the application. We are happy to help with this step and the FACTS documentation will have instructions for this + an example soon. 
+Covered in [tutorial step 7](build_facts_module_tutorial.md#7-make-the-cli-wrapper).
 
-## 4. Input data must be archived and publicly available (such as a Zenodo record)
-- We’re happy to create and submit a Zenodo record for your module input data in the fact-sealevel Zenodo community. If you’d rather archive the data yourself or use something other than Zenodo, that is also fine as long as it has a publicly accessible DOI.
-    - Accompanying module input data, there must be instructions to generate that input data. We recommend using this template, but exact guidance is still being developed.
+## 3. A Docker container image
+The repository has a Dockerfile that builds a container image of the module, and the image is published to GitHub Packages. The module template's GitHub Actions publish the image for you, under the account or organization that owns the repository: `ghcr.io/<owner>/<module-name>`. This is the image path your module YAML points to.
 
-## 5. Module must have an entry in the facts module registry
-- This means a directory in the registry repo with the module’s name. Directory contains a module yaml (ie. `module_name_module.yaml`) file. 
-- Module yaml must match the schema used by existing modules in the registry.
-    - Note: we are working on specific documentation to help with this and will make an empty module yaml that contributors can copy paste as a starting point available soon.
+The image must be **public**, so that FEB and other users can pull it without logging in.
 
-## 6. The module accepts standard forcing inputs and produces standard outputs 
-See FACTS Output Types [page](facts_projection_objects.md)
+Covered in tutorial steps [8](build_facts_module_tutorial.md#8-make-a-docker-container) and [12](build_facts_module_tutorial.md#12-enable-github-actions).
+
+## 4. Publicly archived input data
+If the module reads its own input data, the data must be publicly archived with a DOI, along with instructions for generating it. We recommend a Zenodo record. If you'd rather archive the data somewhere else, or would like us to create the record in the fact-sealevel Zenodo community, reach out to the FACTS development team.
+
+Covered in [Packaging module input data](packaging_module_input_data.md).
+
+## 5. An entry in the FACTS module registry
+The [FACTS module registry](https://github.com/fact-sealevel/facts-module-registry) has a directory named after the module, containing a module YAML file (for example, `gopher_buckets_module.yaml`). The YAML must follow the same structure as existing entries; start from the [empty module YAML](../fact_sealevel_overview/fmr/empty_module_yaml.md).
+
+Covered in the [registry tutorial](submit_module_to_fmr_tutorial.md). [About module YAML files](../fact_sealevel_overview/fmr/about_module_registry_entry.md) describes each section of the YAML.
+
+## 6. Standard inputs and outputs
+The module reads and writes the same kinds of projections as other modules in its step of a FACTS experiment. For example, a module that projects global mean sea-level change reads climate projections and writes GMSL projections. The module template's `io.py` provides functions for reading and writing these objects.
+
+Descriptions of each projection type are in progress on the [FACTS Output Types](facts_projection_objects.md) page.
