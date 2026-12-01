@@ -14,15 +14,13 @@ We suggest using the [module template](https://github.com/fact-sealevel/module-t
 ### Step 3: Develop your module
 For a step-by-step guide on building your module, see the module development [tutorial](build_facts_module_tutorial.md).     
 
-### Step 4: Package and publish your module's input data (if needed)
-If your module reads input data, package it so that users can download it into `module_specific_input_data/<your-module>/` and run your module with no extra steps. Then publish it on [Zenodo](https://zenodo.org). See [Packaging module input data](packaging_module_input_data.md) for the rules and a step-by-step guide.
+### Step 4: Draft your module's registry entry
+Write a draft module YAML and open a **draft** pull request in the FACTS module registry. See the [tutorial](submit_module_to_fmr_tutorial.md) on submitting a module to the module registry. If your module reads input data, use placeholders for the `# Input data archive:` URLs for now.
 
-This step gives you the Zenodo URL(s) you'll list in your module's registry entry in step 5. Skip it if your module only uses shared input data or the outputs of other modules.
+### Step 5: Package and publish your module's input data (if needed)
+If your module reads input data, package it so that users can download it into `module_specific_input_data/<your-module>/` and run your module with no extra steps. [Packaging module input data](packaging_module_input_data.md) uses your draft YAML to check the layout, then walks you through publishing on [Zenodo](https://zenodo.org), adding the URL(s) to your YAML, marking your registry PR ready for review, and opening a PR to this docs site with your download commands (see [step 7 of the packaging guide](packaging_module_input_data.md#step-7-add-the-download-instructions)).
 
-### Step 5: Add your module to the FACTS module registry
-See the [tutorial](submit_module_to_fmr_tutorial.md) on submitting a module to the module registry.  
-
-If your module has input data, also open a PR to this docs site that adds its download commands to the [module input data](../getting_started/downloading_input_data.md) page (see [step 7 of the packaging guide](packaging_module_input_data.md#step-7-add-the-download-instructions)).
+Skip this step if your module only uses shared input data or the outputs of other modules. In that case, mark your registry PR ready for review once the YAML is complete.
 
 ## Other information
 
