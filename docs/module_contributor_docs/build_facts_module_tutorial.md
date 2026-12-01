@@ -27,7 +27,9 @@ For a more detailed explanation of the different components and files in the mod
 - We've just created a repository based on the provided template. It comes with several files pre-populated. Most won't need to be edit to match the name of our module but some will. 
 
 ## 3. Update `pyproject.toml`
-In the `pyproject.toml` file you'll see references to the project name `"module-template"` on lines 2 and line 16. Replace these with the name of your module, in this case, `"gopher-buckets"`. In addition, add a description and update the author name and email. On line 16, in addition to updating the moduel name, we want to update the package's executable script to be `cli.py`. Update `gopher-buckets = "gopher_buckets:main"` to be `gopher-buckets = "gopher_buckets.cli:main"`.
+In `pyproject.toml`, set the project name on line 2 to `"gopher-buckets"`. Also add a description and update the author name and email.
+
+Line 16 defines the module's command. The template already points it at the `main()` function in `cli.py`: `module-template = "module_template.cli:main"`. Once you rename the package folder to `src/gopher_buckets/` (step 4), change this line to `gopher-buckets = "gopher_buckets.cli:main"`.
 
 <figure markdown="span">
 ![pyproject.toml file](../assets/images/annotated_pyproject_template.png){width=500}
@@ -43,9 +45,14 @@ There are a few other locations where the original module name is hardcoded:
 
 
 ## 5. Add module dependencies
-This is where we will add any packages that our module imports to the project virtual environment. The template has a few dependencies such as [Click](https://click.palletsprojects.com/en/stable/) and [Xarray](https://docs.xarray.dev/en/stable/) pre-loaded. Click is used to built the command-line tool for the module application and Xarray is used in the read/write functions provided in `io.py`. 
+This is where we will add any packages that our module imports to the project virtual environment. The template comes with one dependency, [Click](https://click.palletsprojects.com/en/stable/), which is used to build the module's command-line tool.
 
-For any other package dependency in your module, run `uv add <package name>. For example:
+The template's read and write functions in `io.py` use [Xarray](https://docs.xarray.dev/en/stable/) and write netCDF files, so add Xarray and netCDF4 before using them:
+```
+uv add xarray netcdf4
+```
+
+For any other package your module imports, run `uv add <package name>`. For example:
 ```
 uv add numpy
 ```
@@ -53,7 +60,9 @@ uv add numpy
 Then, run `uv sync`. You'll see that this updates the `pyproject.toml` and `uv.lock` files with the dependencies we just added.
 
 ## 6. Write / add module scripts
-Now add the model's code to `src/gopher_buckets`. Note that the module template provides two scripts, `io.py` and `utils.py`. `io.py` contains functions to read and write the projections (module outputs) associated with a FACTS experiment. In the case of the gopher-buckets module, we'll use one of the IO functions (`read_climate()`) to read the climate data file input object and another, `write_gmsl_projections()` to write the module output. We can use `utils.make_gmsl_projection_ds()` to assemble the generated samples into an `xarray.Dataset` expected by `write_gmsl_projections()`. 
+Now add the model's code to `src/gopher_buckets`. The module template provides `io.py`, which contains functions to read and write the projections associated with a FACTS experiment, such as `read_climate()` and `write_gmsl_projections()`. In the gopher-buckets module, we use `read_climate()` to read the climate data file and `write_gmsl_projections()` to write the module output.
+
+The template doesn't include a `utils.py`. For this tutorial, we add one with a `make_gmsl_projection_ds()` function that assembles the generated samples into the `xarray.Dataset` that `write_gmsl_projections()` expects. See [`utils.py`](https://github.com/fact-sealevel/gopher-buckets/blob/main/src/gopher_buckets/utils.py) in the gopher-buckets repository.
 
 ## 7. Make the CLI wrapper
 We now have a module representing our physical model but no entrypoint. For this, we need to build the CLI tool. The module template comes with a pre-added dependency, Click, and a script, `cli.py` that we will use. 
@@ -61,7 +70,7 @@ We now have a module representing our physical model but no entrypoint. For this
 
     In this example, we demonstrate using the Click CLI tool. If you prefer to use [argparse](https://docs.python.org/3/library/argparse.html), or another tool, feel free to do that as well.
 
-For every parameter, input and output file in the module, we need to add a Click CLI command option. Once your module scripts are in the `src/module_name/`, build out `cli.py` to have options for all necessary parameters. Pass all options to a `main()` function. Inside the main function, you can call your module functions (See example [here]()).
+For every parameter, input and output file in the module, we need to add a Click CLI command option. Once your module scripts are in the `src/module_name/`, build out `cli.py` to have options for all necessary parameters. Pass all options to a `main()` function. Inside the main function, you can call your module functions. For a finished example, see [`cli.py`](https://github.com/fact-sealevel/gopher-buckets/blob/main/src/gopher_buckets/cli.py) in the gopher-buckets repository.
 
 Check that every parameter, input file and output file appears as an option:
 
@@ -105,6 +114,14 @@ docker run --rm \
 ```
 
 If it runs successfully, output data will be written in `./data/output`.
+
+!!! note "Local paths vs. FACTS experiment paths"
+    This example mounts data at `/input` and `/output`, which is the convention for running a module on its own (for example, in your README). When FEB runs your module as part of an experiment, it uses the mount points from the module registry instead: `/mnt/module_specific_in`, `/mnt/shared_in` and `/mnt/out`. Files from the climate step are read from `/mnt/out`, using `external_volume` in the module YAML; don't add a separate mount such as `/mnt/climate` to a registry entry.
+
+    So that both layouts work, make your CLI take full file paths rather than assuming a directory.
+
+!!! note "Seed flag"
+    The gopher-buckets example uses `--rng-seed`. For new modules, we recommend naming the flag `--seed`, however, a name like `--rng-seed` is acceptable **as long as it is accompanied by `source: "module_input.options.seed"` in the module YAML. This is necessary for FEB to know how to interpret the flag.
 
 ## 10. Format
 Make sure justfile is present, run `just validate`. It may bring up some errors that you need to fix.
