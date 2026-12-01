@@ -53,5 +53,3 @@ FACTS is modular, so changing your module never requires changes to other module
     If the update changes the module's input data, publish a new version of its Zenodo record. Then update the URLs in both the module YAML and the [module input data](../getting_started/downloading_input_data.md) page.
 
 FEB keeps using the previous version of your module until the container image in its module YAML is updated. After making changes, issue a new release, then follow the [registry tutorial](submit_module_to_fmr_tutorial.md) to update your module's YAML and open a pull request with the changes.
-
-Your module can stay in a repository under your own GitHub account. If you'd like it to live alongside other FACTS modules in the fact-sealevel organization, you can move it at any time; see [Migrating your module to the FACT-sealevel organization](migrating_module_to_org.md).
