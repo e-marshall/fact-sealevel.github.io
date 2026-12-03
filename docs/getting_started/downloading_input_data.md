@@ -201,7 +201,6 @@ tar -xzf data/module_specific_input_data/nzinsargps-verticallandmotion/NZInsarGP
 
 ### lin26-ais
 
-Add download size
 
 ```
 mkdir -p data/module_specific_input_data/lin26-ais
