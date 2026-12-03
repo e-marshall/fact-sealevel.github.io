@@ -201,7 +201,7 @@ tar -xzf data/module_specific_input_data/nzinsargps-verticallandmotion/NZInsarGP
 
 ### lin26-ais
 
-
+Download size: 12.5 MB
 ```
 mkdir -p data/module_specific_input_data/lin26-ais
 # download and unzip to specified dir
