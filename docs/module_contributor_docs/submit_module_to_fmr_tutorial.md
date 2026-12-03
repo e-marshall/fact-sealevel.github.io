@@ -44,7 +44,7 @@ Replace placeholders with our module name so that the top of the module YAML loo
 
 ![module_yaml_top](../assets/images/gopher_buckets_module_yaml_preamble.png)
 
-The `# Input data archive:` comment lists the Zenodo download URL for each of the module's input data archives. Replace the placeholder with your module's URL(s). See [Packaging module input data](packaging_module_input_data.md#step-7-add-the-download-instructions) for how to publish the archives and get these URLs.
+The `# Input data archive:` comment lists the Zenodo download URL for each of the module's input data archives. Replace the placeholder with your module's URL(s). See [Packaging module input data](packaging_module_input_data.md#get-your-data-into-place) for how to publish the archives and get these URLs.
 
 !!! warning
     We did not issue a first release of the gopher-buckets module in the last tutorial, so line 8 is not correct. To reference the container of tagged version of our module, it must have a release. We will provide update instructions detailing these steps soon.
@@ -67,6 +67,6 @@ The final section of the module YAML lists any named bind mounts that are refere
 ## Open a Pull Request in FACTS-module-registry
 Once you have completed the module YAML file, open a PR in the FACTS-module-registry repo. A maintainer will review it. In the future, we hope to implement a tool to automatically check/validate new module yaml entries.
 
-If your module has input data that isn't published yet, open the PR as a draft and mark it ready for review after [Packaging module input data, step 7](packaging_module_input_data.md#step-7-add-the-download-instructions).
+If your module has input data that isn't published yet, open the PR as a draft and mark it ready for review once you reach [Open your pull requests](packaging_module_input_data.md#open-your-pull-requests) in Packaging module input data.
 
-If your module has input data, include the details listed in [Packaging module input data, step 7](packaging_module_input_data.md#step-7-add-the-download-instructions) in your PR description: the Zenodo record link and DOI, the license, a `tar -tzf` listing of each archive, and `feb check-data` output (a pull request template for this is in progress). You'll also open a separate PR to this docs site that adds your module's download commands to the [module input data](../getting_started/downloading_input_data.md) page. The registry PR is merged first.  
+If your module has input data, include the details listed in [Update your registry entry](packaging_module_input_data.md#update-your-registry-entry) in your PR description: the Zenodo record link and DOI, the license, a `tar -tzf` listing of each archive, and `feb check-data` output (a pull request template for this is in progress). You'll also open a separate PR to this docs site that adds your module's download commands to the [module input data](../getting_started/downloading_input_data.md) page. The registry PR is merged first.  
